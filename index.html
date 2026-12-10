@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Avaliação da Oficina PMAS 2026–2027 · ACT-Brasil</title>
+<meta name="description" content="Questionário de avaliação da Oficina PMAS 2026–2027 da ACT-Brasil.">
+<link rel="icon" type="image/png" href="assets/logo-act.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    /* Paleta tirada dos ícones e ilustrações da apresentação SEFI */
+    --forest:#2d3f33;
+    --forest-2:#3a5242;
+    --leaf:#3f6b4f;
+    --olive:#a2a974;
+    --olive-soft:#dfe1c8;
+    --sage:#9fbcbf;
+    --peach:#fee1b1;
+    --clay:#c8664f;
+    --bark:#3f2d0f;
+    --cream:#f6f1e5;
+    --paper:#fffdf8;
+    --ink:#2a2a20;
+    --ink-soft:#5d5a4b;
+    --line:#e6dfcd;
+    --ff-serif:'Fraunces', Georgia, serif;
+    --ff-sans:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --r-lg:28px; --r-md:16px; --r-pill:999px;
+    --shadow:0 30px 60px -30px rgba(45,63,51,.35), 0 2px 8px rgba(45,63,51,.06);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; font-family:var(--ff-sans); color:var(--ink); background:var(--cream);
+    line-height:1.55; -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block}
+  button{font:inherit;cursor:pointer}
+  .hidden{display:none!important}
+
+  /* ================= FUNDO COM ANIMAIS =================
+     Ícones desenhados à mão da apresentação SEFI, espalhados no fundo.
+     No fundo escuro (capa e agradecimento) viram traço claro. */
+  .critters{position:fixed; inset:0; z-index:1; pointer-events:none; overflow:hidden}
+  .critters img{
+    position:absolute; width:var(--s); height:auto; opacity:.17;
+    transform:rotate(var(--r)); animation:drift var(--d) ease-in-out infinite alternate;
+  }
+  body.dark .critters img{mix-blend-mode:soft-light; opacity:.25}
+  @keyframes drift{to{transform:rotate(calc(var(--r) * -1)) translate(6px,-12px)}}
+  .hero-inner,.form-wrap,.thanks-card{position:relative; z-index:2}
+
+  /* ================= CAPA ================= */
+  .hero{
+    position:relative; min-height:100dvh; color:#fff; overflow:clip;
+    background:var(--forest) url('assets/fundo-folhas.png') center/cover no-repeat;
+    display:flex; flex-direction:column;
+  }
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(45,63,51,0) 40%,rgba(31,45,36,.55));pointer-events:none}
+  .hero-inner{
+    position:relative; z-index:2; flex:1; width:min(1120px,100%); margin:0 auto;
+    padding:40px 28px 56px; display:grid; grid-template-columns:1.1fr .9fr; gap:48px; align-items:center;
+  }
+  .hero-logo{width:120px; opacity:.95; margin-bottom:36px}
+  .eyebrow{
+    font-size:12px; letter-spacing:.18em; text-transform:uppercase; font-weight:600; color:var(--peach);
+  }
+  .hero h1{
+    font-family:var(--ff-serif); font-weight:500; font-size:clamp(38px,5.4vw,66px); line-height:1.04;
+    margin:14px 0 18px; letter-spacing:-.015em;
+  }
+  .hero h1 em{font-style:italic; color:var(--olive)}
+  .hero-meta{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:34px}
+  .tag{
+    font-size:13px; padding:7px 14px; border-radius:var(--r-pill);
+    background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.22); backdrop-filter:blur(6px);
+  }
+  .hero-art{position:relative; height:min(560px,70vh)}
+  .hero-art img{position:absolute; filter:drop-shadow(0 20px 30px rgba(0,0,0,.25))}
+  .hero-art .a1{width:88%; right:-6%; top:2%; animation:float 9s ease-in-out infinite}
+  .hero-art .a2{width:62%; left:0; bottom:0; animation:float 11s ease-in-out infinite reverse}
+  @keyframes float{50%{transform:translateY(-14px)}}
+
+  /* ================= BOTÕES ================= */
+  .btn{
+    display:inline-flex; align-items:center; gap:10px; border:0; border-radius:var(--r-pill);
+    padding:15px 28px; font-weight:600; font-size:15px; transition:transform .2s, background .2s, box-shadow .2s;
+  }
+  .btn:active{transform:scale(.97)}
+  .btn-light{background:var(--peach); color:var(--bark); box-shadow:0 12px 30px -10px rgba(0,0,0,.4)}
+  .btn-light:hover{background:#fff}
+  .btn-dark{background:var(--forest); color:#fff}
+  .btn-dark:hover{background:var(--leaf)}
+  .btn-ghost{background:transparent; color:var(--ink-soft); padding:15px 18px}
+  .btn-ghost:hover{color:var(--forest)}
+  .btn svg{width:18px;height:18px}
+
+  /* ================= CARTA ================= */
+  .letter{
+    background:var(--paper); color:var(--ink); border-radius:var(--r-lg); padding:34px 36px;
+    box-shadow:var(--shadow); position:relative;
+  }
+  .letter p{margin:0 0 14px; font-size:15.5px; color:var(--ink-soft)}
+  .letter .greet{font-family:var(--ff-serif); font-size:24px; color:var(--forest); margin-bottom:16px}
+  .letter .sign{margin-top:22px; padding-top:18px; border-top:1px dashed var(--line); font-size:14px}
+  .letter .sign strong{display:block; color:var(--forest); font-family:var(--ff-serif); font-size:17px; font-weight:500}
+  .letter .note{
+    display:flex; gap:10px; align-items:flex-start; background:var(--olive-soft); border-radius:var(--r-md);
+    padding:12px 14px; font-size:13.5px; color:var(--forest); margin:18px 0 4px;
+  }
+  .letter .note svg{flex:none; width:18px; height:18px; margin-top:2px}
+
+  /* ================= TOPO DO FORMULÁRIO ================= */
+  .topbar{
+    position:sticky; top:0; z-index:20; background:rgba(246,241,229,.88); backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar-inner{width:min(1120px,100%); margin:0 auto; padding:12px 24px; display:flex; align-items:center; gap:22px}
+  .topbar img{height:54px; width:auto}
+  .steps{flex:1; display:flex; gap:6px}
+  .steps span{flex:1; height:6px; border-radius:6px; background:var(--line); position:relative; overflow:hidden}
+  .steps span::after{content:"";position:absolute;inset:0;background:var(--leaf);transform:scaleX(0);transform-origin:left;transition:transform .5s ease}
+  .steps span.done::after,.steps span.on::after{transform:scaleX(1)}
+  .steps span.on::after{background:var(--olive)}
+  .step-count{font-size:13px; color:var(--ink-soft); white-space:nowrap; font-variant-numeric:tabular-nums}
+
+  /* ================= SEÇÃO ================= */
+  .form-wrap{width:min(1120px,100%); margin:0 auto; padding:44px 24px 80px; display:grid; grid-template-columns:minmax(0,760px) 1fr; gap:40px}
+  .section{animation:enter .55s cubic-bezier(.2,.7,.2,1)}
+  @keyframes enter{from{opacity:0;transform:translateY(18px)}}
+  .sec-head{display:flex; gap:20px; align-items:center; margin-bottom:30px}
+  .sec-icon{width:84px; height:84px; flex:none; display:grid; place-items:center; background:var(--paper); border-radius:24px; box-shadow:var(--shadow)}
+  .sec-icon img{width:64px; height:64px; object-fit:contain}
+  .sec-head .eyebrow{color:var(--leaf)}
+  .sec-head h2{font-family:var(--ff-serif); font-weight:500; font-size:clamp(26px,3.4vw,36px); line-height:1.12; margin:6px 0 0; color:var(--forest); letter-spacing:-.01em}
+
+  .aside{position:sticky; top:100px; align-self:start; height:calc(100dvh - 140px); display:flex; align-items:flex-end; justify-content:center; pointer-events:none}
+  .aside img{max-height:100%; width:auto; max-width:100%; object-fit:contain; animation:enter .8s ease, float 10s ease-in-out infinite; filter:drop-shadow(0 18px 24px rgba(45,63,51,.18))}
+
+  /* ================= PERGUNTA ================= */
+  .q{
+    background:var(--paper); border:1px solid var(--line); border-radius:22px; padding:26px 28px 28px;
+    margin-bottom:18px; transition:border-color .25s, box-shadow .25s;
+  }
+  .q:focus-within{border-color:var(--olive); box-shadow:0 0 0 4px rgba(162,169,116,.18)}
+  .q.invalid{border-color:var(--clay); box-shadow:0 0 0 4px rgba(200,102,79,.12)}
+  .q-num{
+    display:inline-grid; place-items:center; min-width:30px; height:30px; padding:0 8px; border-radius:10px;
+    background:var(--peach); color:var(--bark); font-weight:600; font-size:13px; margin-bottom:12px;
+  }
+  .q-title{font-family:var(--ff-serif); font-size:19.5px; line-height:1.38; font-weight:500; color:var(--ink); margin:0}
+  .q-sub{font-size:14.5px; color:var(--ink-soft); margin:8px 0 0}
+  .q-help{font-size:13px; color:var(--ink-soft); margin-top:6px}
+  .q-req{color:var(--clay); font-size:12.5px; margin-top:10px; font-weight:500}
+  .q-body{margin-top:18px}
+
+  textarea{
+    width:100%; min-height:120px; resize:vertical; border:1px solid var(--line); border-radius:14px;
+    background:#fff; padding:14px 16px; font:inherit; font-size:15.5px; color:var(--ink); line-height:1.55;
+    transition:border-color .2s;
+  }
+  textarea:focus{outline:none; border-color:var(--leaf)}
+  textarea::placeholder{color:#a8a390}
+
+  .chips{display:flex; flex-wrap:wrap; gap:8px}
+  .chip{position:relative}
+  .chip input{position:absolute; opacity:0; pointer-events:none}
+  .chip label{
+    display:inline-flex; align-items:center; gap:8px; padding:10px 16px; border-radius:var(--r-pill);
+    border:1px solid var(--line); background:#fff; font-size:14.5px; cursor:pointer; user-select:none;
+    transition:all .18s;
+  }
+  .chip label::before{
+    content:""; width:14px; height:14px; border-radius:50%; border:1.5px solid #c9c2ad; transition:all .18s; flex:none;
+  }
+  .chip label:hover{border-color:var(--olive); background:#fbfaf3}
+  .chip input:checked + label{background:var(--forest); border-color:var(--forest); color:#fff}
+  .chip input:checked + label::before{border-color:var(--peach); background:var(--peach); box-shadow:inset 0 0 0 3px var(--forest)}
+  .chip input:focus-visible + label{outline:3px solid var(--olive); outline-offset:2px}
+
+  /* matriz de objetivos (pergunta 8) */
+  .matrix-item{border-top:1px dashed var(--line); padding:18px 0 4px}
+  .matrix-item:first-child{border-top:0; padding-top:0}
+  .matrix-item p{margin:0 0 12px; font-size:15px; color:var(--ink)}
+  .matrix-item p b{color:var(--leaf); font-family:var(--ff-serif); font-weight:600; margin-right:4px}
+  .matrix-item.invalid p{color:var(--clay)}
+  .matrix .chip label{padding:8px 13px; font-size:13.5px}
+
+  /* ================= NAVEGAÇÃO ================= */
+  .nav{display:flex; justify-content:space-between; align-items:center; margin-top:30px; gap:12px}
+  .save-hint{font-size:12.5px; color:var(--ink-soft); text-align:center; margin-top:16px}
+
+  /* ================= TELA FINAL ================= */
+  .thanks{min-height:100dvh; background:var(--forest) url('assets/fundo-folhas.png') center/cover; color:#fff; display:grid; place-items:center; padding:40px 24px; text-align:center}
+  .thanks-card{max-width:620px}
+  .thanks-card .art{width:220px; margin:0 auto 18px; animation:float 9s ease-in-out infinite}
+  .thanks h2{font-family:var(--ff-serif); font-weight:500; font-size:clamp(32px,4.6vw,48px); margin:10px 0 18px; line-height:1.1}
+  .thanks p{color:rgba(255,255,255,.85); font-size:16.5px; margin:0 0 14px}
+  .thanks .closing{font-family:var(--ff-serif); font-style:italic; font-size:19px; color:#fff; line-height:1.5}
+  .thanks .logo{width:110px; margin:34px auto 0; opacity:.9}
+  .spinner{width:44px;height:44px;border-radius:50%;border:3px solid rgba(255,255,255,.25);border-top-color:var(--peach);animation:spin 1s linear infinite;margin:0 auto 20px}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .test-note{display:inline-block; margin-top:8px; font-size:12.5px; background:rgba(254,225,177,.15); border:1px solid rgba(254,225,177,.4); color:var(--peach); padding:6px 12px; border-radius:var(--r-pill)}
+
+  /* ================= RESPONSIVO ================= */
+  @media (max-width: 960px){
+    .hero-inner{grid-template-columns:1fr; gap:10px; padding-top:28px}
+    .hero-art{display:none}
+    .form-wrap{grid-template-columns:1fr}
+    .aside{display:none}
+  }
+  .hero-mini,.sec-art{display:none}
+
+  /* ================= CELULAR (foco principal: acesso via QR code) ================= */
+  @media (max-width: 600px){
+    body{font-size:16px}
+    .hero{min-height:auto}
+    .hero-inner{padding:22px 16px 28px}
+    .hero-logo{width:84px; margin-bottom:22px}
+    .hero-mini{display:block; position:absolute; right:-2px; top:40px; width:160px; z-index:1;
+      filter:drop-shadow(0 14px 18px rgba(0,0,0,.3)); animation:float 9s ease-in-out infinite}
+    .hero h1{font-size:42px; margin:10px 0 14px; max-width:70%}
+    .hero-meta{margin-bottom:22px}
+    .tag{font-size:12.5px; padding:6px 12px}
+    .letter{padding:24px 20px 0; border-radius:24px}
+    .letter p{font-size:15.5px}
+    .letter .greet{font-size:22px}
+    /* botão Começar gruda no rodapé enquanto a pessoa lê a carta */
+    .start-row{position:sticky; bottom:0; margin:22px -20px 0!important; padding:14px 20px calc(14px + env(safe-area-inset-bottom));
+      background:linear-gradient(180deg,rgba(255,253,248,0),var(--paper) 30%); border-radius:0 0 24px 24px}
+    .start-row .btn{flex:1; justify-content:center; padding:17px 24px; font-size:16px}
+    .start-row span{width:100%; text-align:center}
+
+    .topbar-inner{padding:10px 16px; gap:14px}
+    .topbar img{height:40px}
+    .step-count{font-size:12px}
+    .form-wrap{padding:24px 14px calc(110px + env(safe-area-inset-bottom))}
+
+    .sec-head{position:relative; flex-direction:column; align-items:flex-start; gap:14px; margin-bottom:22px; padding-right:96px; min-height:120px}
+    .sec-icon{width:60px;height:60px;border-radius:18px}
+    .sec-icon img{width:46px;height:46px}
+    .sec-head h2{font-size:26px}
+    .sec-art{display:block; position:absolute; right:-6px; top:-4px; width:118px; height:130px; object-fit:contain;
+      filter:drop-shadow(0 10px 14px rgba(45,63,51,.18)); animation:float 10s ease-in-out infinite}
+
+    .q{padding:20px 16px 18px; border-radius:20px; margin-bottom:14px; background:rgba(255,253,248,.96)}
+    .q-title{font-size:18px}
+    .q-sub{font-size:15px}
+    textarea{font-size:16px; min-height:130px; padding:14px}   /* 16px evita o zoom automático do iPhone */
+
+    /* opções viram lista com alvos grandes para o dedo */
+    .chips{flex-direction:column; gap:8px}
+    .chip label{display:flex; width:100%; min-height:50px; padding:12px 16px; font-size:15.5px; border-radius:14px}
+    .chip label::before{width:20px; height:20px}
+    .matrix .chip label{min-height:46px; padding:10px 14px; font-size:15px}
+    .matrix-item p{font-size:15.5px}
+
+    /* Voltar / Continuar fixos no rodapé */
+    .nav{position:fixed; left:0; right:0; bottom:0; z-index:30; margin:0; padding:12px 14px calc(12px + env(safe-area-inset-bottom));
+      background:rgba(246,241,229,.92); backdrop-filter:blur(12px); border-top:1px solid var(--line)}
+    .nav .btn{padding:16px 18px; font-size:15.5px}
+    .nav .btn-dark{flex:1; justify-content:center}
+    .save-hint{margin-top:4px}
+
+    .thanks-card .art{width:170px}
+    .thanks .closing{font-size:17.5px}
+  }
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="dark">
+<div class="critters" id="critters" aria-hidden="true"></div>
+
+<!-- ================= CAPA ================= -->
+<section class="hero" id="screenIntro">
+  <div class="hero-inner">
+    <img class="hero-mini" src="assets/arara.png" alt="" aria-hidden="true">
+    <div>
+      <img class="hero-logo" src="assets/logo-act-branco.png" alt="ACT-Brasil · The Amazon Conservation Team">
+      <div class="eyebrow">Questionário de avaliação</div>
+      <h1>Oficina PMAS<br><em>2026–2027</em></h1>
+      <div class="hero-meta">
+        <span class="tag">ACT-Brasil &nbsp;|&nbsp; 14 a 16 de dezembro de 2026 &nbsp;|&nbsp; CIMI</span>
+      </div>
+
+      <div class="letter">
+        <div class="greet">Querida equipe,</div>
+        <p>Agradecemos sua presença, disponibilidade e participação na Oficina PMAS 2026–2027 da ACT-Brasil.</p>
+        <p>Este questionário é um convite à reflexão individual e coletiva sobre a jornada que vivenciamos. Nosso propósito é compreender como a oficina contribuiu para a avaliação do exercício de 2026, a qualificação do planejamento de 2027, o fortalecimento institucional e o cultivo das relações e dos vínculos que sustentam nossa atuação nos territórios.</p>
+        <p>Mais do que avaliar as atividades realizadas, queremos reconhecer os aprendizados, identificar o que podemos aprimorar e compreender de que maneira os espaços de diálogo, escuta, presença e construção coletiva contribuíram para o nosso trabalho.</p>
+        <p>Sua contribuição é fundamental para alimentar a memória institucional, fortalecer o ciclo de Planejamento, Monitoramento, Avaliação e Sistematização/Aprendizado (PMAS) e orientar os próximos passos da ACT-Brasil.</p>
+        <div class="note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          <span>As respostas serão tratadas com confidencialidade, de forma anônima, e utilizadas para fins de aprendizagem e aprimoramento institucional.</span>
+        </div>
+        <p style="margin-top:16px">Muito obrigada por fazer parte dessa construção coletiva!</p>
+        <div class="sign">
+          Com apreço,
+          <strong>Equipe de Formação e Monitoramento – SEFI | ACT-Brasil</strong>
+        </div>
+        <div class="start-row" style="margin-top:26px; display:flex; align-items:center; gap:14px; flex-wrap:wrap">
+          <button class="btn btn-dark" id="btnStart">
+            <span id="btnStartLabel">Começar</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+          <span style="font-size:13px;color:var(--ink-soft)">5 etapas · cerca de 20 minutos</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-art" aria-hidden="true">
+      <img class="a1" src="assets/arara.png" alt="">
+      <img class="a2" src="assets/ramo.png" alt="">
+    </div>
+  </div>
+</section>
+
+<!-- ================= FORMULÁRIO ================= -->
+<div id="screenForm" class="hidden">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <img src="assets/logo-act.png" alt="ACT-Brasil">
+      <div class="steps" id="steps"></div>
+      <div class="step-count" id="stepCount"></div>
+    </div>
+  </header>
+
+  <main class="form-wrap">
+    <div>
+      <div id="sectionMount"></div>
+      <div class="nav">
+        <button class="btn btn-ghost" id="btnPrev">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+          Voltar
+        </button>
+        <button class="btn btn-dark" id="btnNext">
+          <span id="btnNextLabel">Continuar</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+      <div class="save-hint">Suas respostas ficam salvas neste aparelho até o envio.</div>
+    </div>
+    <aside class="aside" aria-hidden="true"><img id="asideArt" src="" alt=""></aside>
+  </main>
+</div>
+
+<!-- ================= AGRADECIMENTO ================= -->
+<section class="thanks hidden" id="screenThanks">
+  <div class="thanks-card">
+    <div id="thanksSending">
+      <div class="spinner"></div>
+      <p>Enviando suas respostas…</p>
+    </div>
+
+    <div id="thanksSuccess" class="hidden">
+      <img class="art" src="assets/gaviao.png" alt="">
+      <div class="eyebrow">Respostas enviadas</div>
+      <h2>Obrigada por caminhar com a gente</h2>
+      <p class="closing">Agradecemos sua presença, sua escuta e sua contribuição para a construção deste caminho coletivo. Planejar é também aprender com o caminho percorrido, reconhecer o presente e construir, coletivamente, os futuros que desejamos tornar possíveis.</p>
+      <div id="testNote" class="test-note hidden">Modo de teste: a planilha ainda não foi conectada, nada foi gravado.</div>
+      <img class="logo" src="assets/logo-act-branco.png" alt="ACT-Brasil">
+    </div>
+
+    <div id="thanksError" class="hidden">
+      <div class="eyebrow">Ops</div>
+      <h2>Não conseguimos enviar</h2>
+      <p>Verifique sua conexão com a internet e tente de novo. Suas respostas continuam salvas neste aparelho.</p>
+      <div style="display:flex;gap:10px;justify-content:center;margin-top:24px;flex-wrap:wrap">
+        <button class="btn btn-light" id="btnRetry">Tentar novamente</button>
+        <button class="btn btn-ghost" style="color:#fff" id="btnBackToForm">Voltar ao formulário</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+/* ============================================================================
+   CONFIGURAÇÃO
+   Cole aqui a URL do Web App do Google Apps Script (veja apps-script.gs).
+   Enquanto ficar 'COLE_AQUI', o formulário funciona em modo de teste.
+   ============================================================================ */
+const GOOGLE_SCRIPT_URL = 'COLE_AQUI';
+const STORAGE_KEY = 'act-avaliacao-pmas-2026';
+
+/* ============================================================================
+   ESCALAS
+   ============================================================================ */
+const S_SATISF = ['Muito satisfeito(a)','Satisfeito(a)','Neutro','Insatisfeito(a)','Muito insatisfeito(a)'];
+const S_QUALI  = ['Muito bom','Bom','Neutro','Ruim','Muito ruim'];
+const S_SIMNAO = ['Sim','Não','Prefiro não responder','Não tenho opinião'];
+const S_EXPECT = ['Atendeu plenamente','Atendeu parcialmente','Não atendeu','Prefiro não responder','Não tenho opinião'];
+const S_CONC   = ['Concordo totalmente','Concordo parcialmente','Nem concordo nem discordo','Discordo parcialmente','Discordo totalmente','Não tenho elementos para avaliar'];
+
+/* ============================================================================
+   SEÇÕES E PERGUNTAS
+   type: 'choice' (escolha única) · 'long' (texto) · 'matrix' (vários itens, mesma escala)
+   required:true torna a pergunta obrigatória.
+   ============================================================================ */
+const SECTIONS = [
+  {
+    title:'A experiência da oficina e o fortalecimento institucional',
+    icon:'assets/ic-maos.svg', art:'assets/onca.png',
+    questions:[
+      { id:'q1', n:1, type:'choice', required:true, options:S_SATISF,
+        text:'Como você avalia a Oficina PMAS 2026–2027?' },
+      { id:'q2', n:2, type:'choice', required:true, options:S_QUALI,
+        text:'Como você avalia o envolvimento e a participação do coletivo durante os três dias?' },
+      { id:'q3', n:3, type:'choice', required:true, options:S_QUALI,
+        text:'Como você avalia seu nível de envolvimento e participação ao longo da oficina?' },
+      { id:'q4', n:4, type:'long',
+        text:'O que favoreceu ou dificultou sua participação?' },
+      { id:'q5', n:5, type:'choice', required:true, options:S_SIMNAO,
+        text:'Na sua percepção, conseguimos construir um ambiente de confiança, abertura, escuta e corresponsabilidade?' },
+      { id:'q6', n:6, type:'long',
+        text:'Considerando o contexto atual da ACT-Brasil e o momento de amadurecimento institucional que estamos vivendo, qual a importância da Oficina PMAS 2026–2027 para o fortalecimento da organização, das equipes e do trabalho nos territórios?' },
+      { id:'q7', n:7, type:'choice', required:true, options:S_EXPECT,
+        text:'Em que medida o encontro atendeu às suas expectativas?' },
+    ]
+  },
+  {
+    title:'Avaliação dos objetivos e resultados alcançados',
+    icon:'assets/ic-documento.svg', art:'assets/arara.png',
+    questions:[
+      { id:'q8', n:8, type:'matrix', required:true, options:S_CONC,
+        text:'Considerando os objetivos propostos para a Oficina PMAS, avalie em que medida cada um dos seguintes aspectos foi alcançado:',
+        items:[
+          ['a','Realizar uma avaliação crítica e compartilhada do exercício de 2026, identificando avanços, desafios e aprendizados dos processos e das áreas.'],
+          ['b','Sistematizar os aprendizados de 2026, fortalecendo o monitoramento como instrumento de aprendizagem e a memória institucional.'],
+          ['c','Ampliar a compreensão e o alinhamento sobre a linguagem, os conceitos e os instrumentos de gestão que serão implementados em 2027.'],
+          ['d','Qualificar os resultados e as atividades do POA 2027, assegurando maior clareza, consistência e mensurabilidade.'],
+          ['e','Integrar planejamento, orçamento, teto orçamentário, Memória de Cálculo e Status do Financiamento.'],
+          ['f','Fortalecer a articulação entre Programático, SEFI, AFC/REF, Comunicação e Direção, reconhecendo interdependências e responsabilidades.'],
+          ['g','Fortalecer os vínculos, a confiança, a comunicação e a linguagem comum entre as pessoas e equipes.'],
+        ]},
+      { id:'q9', n:9, type:'long',
+        text:'Em relação à avaliação de 2026, às apresentações das áreas e dos processos territoriais, quais foram os principais aprendizados, percepções ou questões que merecem ser aprofundados?',
+        sub:'O que você considera importante preservar na memória institucional da ACT-Brasil?' },
+      { id:'q10', n:10, type:'long',
+        text:'Em relação ao planejamento do POA 2027, como você avalia a clareza dos resultados, das atividades, das responsabilidades, dos prazos e da relação entre planejamento e orçamento?',
+        sub:'Você se sente mais preparado(a) para aplicar os instrumentos e padrões acordados para 2027?' },
+      { id:'q11', n:11, type:'long',
+        text:'O que ainda precisa ser esclarecido ou fortalecido?' },
+    ]
+  },
+  {
+    title:'Metodologia, Teoria U e Arte Social',
+    icon:'assets/ic-montanhas.svg', art:'assets/macaco.png',
+    questions:[
+      { id:'q12', n:12, type:'long',
+        text:'A oficina foi conduzida a partir do método ACT-Brasil, com inspiração na Teoria U e na Arte Social, combinando momentos de reflexão, escuta, presença, diálogo, experimentação e cocriação. Como você avalia essa abordagem metodológica?',
+        sub:'Em que medida ela contribuiu para a qualidade das conversas, a compreensão dos desafios e a construção coletiva de caminhos para 2027?' },
+      { id:'q13', n:13, type:'long',
+        text:'O Mapeamento 3D, realizado em equipes, foi utilizado como ferramenta para ampliar a percepção sistêmica, observar diferentes perspectivas e apoiar o planejamento. Como você avalia essa experiência?',
+        sub:'Que contribuições trouxe para a compreensão dos desafios, das interdependências e das possibilidades de atuação da sua equipe?' },
+      { id:'q14', n:14, type:'long',
+        text:'Quais momentos, práticas ou atividades da oficina foram especialmente significativos para você?',
+        sub:'O que poderia ser aprimorado, aprofundado ou experimentado de outra maneira em futuros encontros?' },
+    ]
+  },
+  {
+    title:'Relações, vínculos e cultura organizacional',
+    icon:'assets/ic-pessoas.svg', art:'assets/cutia.png',
+    questions:[
+      { id:'q15', n:15, type:'long',
+        text:'A Oficina PMAS também foi concebida como um espaço de fortalecimento das relações, da confiança e da governança institucional. Na sua percepção, o que mudou ou se fortaleceu na forma como nos relacionamos, dialogamos e trabalhamos coletivamente?' },
+      { id:'q16', n:16, type:'long',
+        text:'Que aspectos ainda precisam de atenção?' },
+      { id:'q17', n:17, type:'long',
+        text:'Em que medida você percebe que conseguimos integrar as diferentes perspectivas, experiências e conhecimentos das equipes e dos territórios?',
+        sub:'O que poderia contribuir para ampliar essa integração e fortalecer a conexão entre o trabalho institucional e as vozes do campo?' },
+    ]
+  },
+  {
+    title:'Aprendizados, compromissos e próximos passos',
+    icon:'assets/ic-arvore.svg', art:'assets/ramo.png',
+    questions:[
+      { id:'q18', n:18, type:'long',
+        text:'Ao término desta jornada, quais são os principais aprendizados que você leva para sua atuação individual, para sua equipe e para a ACT-Brasil como organização?' },
+      { id:'q19', n:19, type:'long',
+        text:'Que compromissos, mudanças ou práticas você considera importantes incorporar ao cotidiano de trabalho para que os resultados e aprendizados desta oficina se traduzam em ações concretas ao longo de 2027?' },
+      { id:'q20', n:20, type:'long',
+        text:'Pensando no próximo ciclo PMAS, o que você gostaria de experimentar, aprofundar ou vivenciar nos encontros futuros?' },
+      { id:'q21', n:21, type:'long',
+        text:'Que condições considera necessárias para que o planejamento, o monitoramento, a avaliação e a sistematização sejam efetivamente incorporados como processos contínuos de aprendizagem institucional?' },
+      { id:'q22', n:22, type:'long',
+        text:'Há alguma sugestão, observação, reconhecimento ou contribuição adicional que gostaria de compartilhar sobre a experiência vivida durante a Oficina PMAS 2026–2027?' },
+      { id:'q23', n:23, type:'long',
+        text:'Se você pudesse escolher uma palavra, imagem ou inspiração que representasse o que esta jornada significou para você e para a ACT-Brasil, qual seria? Por quê?' },
+    ]
+  },
+];
+
+/* ============================================================================
+   ESTADO
+   ============================================================================ */
+const $ = id => document.getElementById(id);
+let state = { step:0, answers:{} };
+
+function save(){ try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){} }
+function load(){
+  try{ const s = JSON.parse(localStorage.getItem(STORAGE_KEY)); if(s && s.answers) state = s; }catch(e){}
+}
+function clearDraft(){ try{ localStorage.removeItem(STORAGE_KEY); }catch(e){} }
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ============================================================================
+   RENDERIZAÇÃO
+   ============================================================================ */
+function chipsHTML(name, options, current){
+  return '<div class="chips" role="radiogroup">' + options.map((o,i) => {
+    const id = name + '_' + i;
+    return `<div class="chip"><input type="radio" name="${name}" id="${id}" value="${esc(o)}" ${current===o?'checked':''}><label for="${id}">${esc(o)}</label></div>`;
+  }).join('') + '</div>';
+}
+
+function questionHTML(q){
+  let body = '';
+  if(q.type === 'long'){
+    body = `<textarea name="${q.id}" placeholder="Escreva aqui, com suas palavras…">${esc(state.answers[q.id] || '')}</textarea>`;
+  } else if(q.type === 'choice'){
+    body = chipsHTML(q.id, q.options, state.answers[q.id]);
+  } else if(q.type === 'matrix'){
+    body = '<div class="matrix">' + q.items.map(([k,t]) =>
+      `<div class="matrix-item" data-key="${q.id}${k}"><p><b>${k})</b>${esc(t)}</p>${chipsHTML(q.id+k, q.options, state.answers[q.id+k])}</div>`
+    ).join('') + '</div>';
+  }
+  return `<div class="q" data-q="${q.id}">
+    <div class="q-num">${q.n}</div>
+    <h3 class="q-title">${esc(q.text)}</h3>
+    ${q.sub ? `<p class="q-sub">${esc(q.sub)}</p>` : ''}
+    ${q.type==='long' ? '<div class="q-help">Opcional</div>' : ''}
+    <div class="q-body">${body}</div>
+    <div class="q-req hidden">Escolha uma opção para continuar.</div>
+  </div>`;
+}
+
+function renderSteps(){
+  $('steps').innerHTML = SECTIONS.map((_,i) =>
+    `<span class="${i < state.step ? 'done' : i === state.step ? 'on' : ''}"></span>`).join('');
+  $('stepCount').textContent = `Etapa ${state.step+1} de ${SECTIONS.length}`;
+}
+
+function renderSection(){
+  const s = SECTIONS[state.step];
+  $('sectionMount').innerHTML = `<section class="section">
+    <div class="sec-head">
+      <div class="sec-icon"><img src="${s.icon}" alt=""></div>
+      <img class="sec-art" src="${s.art}" alt="">
+      <div>
+        <div class="eyebrow">Parte ${state.step+1} de ${SECTIONS.length}</div>
+        <h2>${esc(s.title)}</h2>
+      </div>
+    </div>
+    ${s.questions.map(questionHTML).join('')}
+  </section>`;
+  $('asideArt').src = s.art;
+  $('btnPrev').style.visibility = 'visible';
+  $('btnNextLabel').textContent = state.step === SECTIONS.length-1 ? 'Enviar respostas' : 'Continuar';
+  renderSteps();
+}
+
+/* captura respostas enquanto a pessoa digita/escolhe */
+document.addEventListener('input', e => {
+  const el = e.target;
+  if(!el.name) return;
+  state.answers[el.name] = el.value;
+  save();
+  const card = el.closest('.q');
+  if(card && card.classList.contains('invalid')) validate(card);
+});
+
+/* ============================================================================
+   VALIDAÇÃO
+   ============================================================================ */
+function validate(card){
+  const q = SECTIONS.flatMap(s => s.questions).find(x => x.id === card.dataset.q);
+  if(!q.required) return true;
+  let ok = true;
+  if(q.type === 'choice') ok = !!state.answers[q.id];
+  if(q.type === 'matrix'){
+    card.querySelectorAll('.matrix-item').forEach(it => {
+      const filled = !!state.answers[it.dataset.key];
+      it.classList.toggle('invalid', !filled);
+      if(!filled) ok = false;
+    });
+    card.querySelector('.q-req').textContent = 'Avalie todos os itens para continuar.';
+  }
+  card.classList.toggle('invalid', !ok);
+  card.querySelector('.q-req').classList.toggle('hidden', ok);
+  return ok;
+}
+function validateSection(){
+  let first = null;
+  document.querySelectorAll('#sectionMount .q').forEach(c => { if(!validate(c) && !first) first = c; });
+  if(first) first.scrollIntoView({behavior:'smooth', block:'center'});
+  return !first;
+}
+
+/* ============================================================================
+   NAVEGAÇÃO
+   ============================================================================ */
+function show(screen){
+  ['screenIntro','screenForm','screenThanks'].forEach(id => $(id).classList.toggle('hidden', id !== screen));
+  document.body.classList.toggle('dark', screen !== 'screenForm');
+  window.scrollTo({top:0});
+}
+
+$('btnStart').addEventListener('click', () => { show('screenForm'); renderSection(); });
+
+$('btnPrev').addEventListener('click', () => {
+  if(state.step === 0){ show('screenIntro'); return; }
+  state.step--; save(); renderSection(); window.scrollTo({top:0, behavior:'smooth'});
+});
+
+$('btnNext').addEventListener('click', () => {
+  if(!validateSection()) return;
+  if(state.step < SECTIONS.length-1){
+    state.step++; save(); renderSection(); window.scrollTo({top:0, behavior:'smooth'});
+  } else {
+    submit();
+  }
+});
+
+/* ============================================================================
+   ENVIO PARA A PLANILHA
+   Cada item da pergunta 8 vira uma coluna separada.
+   ============================================================================ */
+function buildPayload(){
+  const questions = [], answers = [];
+  SECTIONS.forEach(s => s.questions.forEach(q => {
+    if(q.type === 'matrix'){
+      q.items.forEach(([k,t]) => { questions.push(`${q.n}${k}) ${t}`); answers.push(state.answers[q.id+k] || ''); });
+    } else {
+      questions.push(`${q.n}. ${q.text}`); answers.push(state.answers[q.id] || '');
+    }
+  }));
+  return { questions, answers };
+}
+
+function thanksView(v){
+  ['thanksSending','thanksSuccess','thanksError'].forEach(id => $(id).classList.toggle('hidden', id !== 'thanks'+v));
+}
+
+async function submit(){
+  show('screenThanks'); thanksView('Sending');
+  const payload = buildPayload();
+  try{
+    if(GOOGLE_SCRIPT_URL.indexOf('COLE_AQUI') !== -1){
+      console.log('[modo de teste] respostas:', payload);
+      await new Promise(r => setTimeout(r, 900));
+      $('testNote').classList.remove('hidden');
+    } else {
+      await fetch(GOOGLE_SCRIPT_URL, {
+        method:'POST', mode:'no-cors',
+        headers:{'Content-Type':'text/plain;charset=utf-8'},
+        body: JSON.stringify(payload)
+      });
+    }
+    clearDraft();
+    state = { step:0, answers:{} };
+    thanksView('Success');
+  }catch(err){
+    thanksView('Error');
+  }
+}
+$('btnRetry').addEventListener('click', submit);
+$('btnBackToForm').addEventListener('click', () => { show('screenForm'); renderSection(); });
+
+/* ============================================================================
+   FUNDO: animais espalhados (posições fixas, para ficar sempre equilibrado)
+   ============================================================================ */
+const CRITTERS = ['onca','tartaruga','passaro','anta','abelha','baleia','palmeira','arvore'];
+const SPOTS = [ // [x%, y%, tamanho px, rotação]
+  [-4,3,96,-12],[72,1,84,10],[30,14,62,6],[86,22,74,-8],[-6,30,80,8],[55,36,58,-14],
+  [80,46,90,12],[8,52,66,-6],[40,60,76,9],[88,68,62,-10],[-5,74,88,6],[60,80,80,-6],[24,90,70,12],[84,92,64,-12]
+];
+$('critters').innerHTML = SPOTS.map(([x,y,s,r],i) =>
+  `<img src="assets/bg-${CRITTERS[i % CRITTERS.length]}.svg" alt="" style="left:${x}%;top:${y}%;--s:${s}px;--r:${r}deg;--d:${7 + (i%5)*2}s">`
+).join('');
+
+/* ============================================================================
+   INÍCIO
+   ============================================================================ */
+load();
+if(Object.keys(state.answers).length){ $('btnStartLabel').textContent = 'Continuar de onde parei'; }
+</script>
+</body>
+</html>
