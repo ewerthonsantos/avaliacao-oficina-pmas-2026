@@ -399,7 +399,7 @@ const S_CONC   = ['Concordo totalmente','Concordo parcialmente','Nem concordo ne
 /* ============================================================================
    SEÇÕES E PERGUNTAS
    type: 'choice' (escolha única) · 'long' (texto) · 'matrix' (vários itens, mesma escala)
-   required:true torna a pergunta obrigatória.
+   Todas as perguntas são obrigatórias.
    ============================================================================ */
 const SECTIONS = [
   {
@@ -534,9 +534,8 @@ function questionHTML(q){
     <div class="q-num">${q.n}</div>
     <h3 class="q-title">${esc(q.text)}</h3>
     ${q.sub ? `<p class="q-sub">${esc(q.sub)}</p>` : ''}
-    ${q.type==='long' ? '<div class="q-help">Opcional</div>' : ''}
     <div class="q-body">${body}</div>
-    <div class="q-req hidden">Escolha uma opção para continuar.</div>
+    <div class="q-req hidden">${q.type==='long' ? 'Escreva sua resposta para continuar.' : 'Escolha uma opção para continuar.'}</div>
   </div>`;
 }
 
@@ -580,9 +579,9 @@ document.addEventListener('input', e => {
    ============================================================================ */
 function validate(card){
   const q = SECTIONS.flatMap(s => s.questions).find(x => x.id === card.dataset.q);
-  if(!q.required) return true;
   let ok = true;
   if(q.type === 'choice') ok = !!state.answers[q.id];
+  if(q.type === 'long') ok = !!(state.answers[q.id] || '').trim();
   if(q.type === 'matrix'){
     card.querySelectorAll('.matrix-item').forEach(it => {
       const filled = !!state.answers[it.dataset.key];
